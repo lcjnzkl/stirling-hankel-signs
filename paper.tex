@@ -1,0 +1,318 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Negative Hankel minors of higher-order Stirling subset polynomials}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\D}{\mathcal D}
+\newcommand{\V}{\mathcal V}
+\newcommand{\trans}{^{\mathsf T}}
+\DeclareMathOperator{\diag}{diag}
+\setlength{\emergencystretch}{1em}
+
+\title{Negative Hankel minors of higher-order\\ Stirling subset polynomials}
+\author{Luke6B}
+\date{Research note, 28 November 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Deb and Sokal conjectured that the row polynomials of the lifted Stirling
+subset triangle of order \(r\) are coefficientwise Hankel-totally positive
+exactly for \(r=1,2\). We prove the negative direction: for every \(r\ge3\),
+every order-three minor avoiding the constant corner has a strictly negative
+coefficient of \(x^5\), its lowest nonzero term. The obstruction comes from
+partitions into just two blocks. We express the negative of the offending
+coefficient for consecutive triples as a sum of two positive integers.
+We also give the lowest coefficient of every order-\(r\) minor avoiding
+the corner. At small positive \(x\), each corresponding principal matrix
+has exactly \(\lfloor(r-1)/2\rfloor\) negative eigenvalues.
+\end{abstract}
+
+\section{The question and a sign change}
+
+Write \(\Pi_r(N,k)\) for the number of partitions of an \(N\)-element
+labelled set into \(k\) unlabelled blocks of size at least \(r\), with
+\(\Pi_r(0,0)=1\). Fix an integer \(r\ge1\). Following
+Deb and Sokal~\cite[eq.~(1.4) in the preprint]{DS}, put
+\[
+ p_n(x)=s_{r,n}(x)=\sum_{k=0}^{n}\Pi_r\bigl(n+(r-1)k,k\bigr)x^k,
+ \qquad H=(p_{i+j}(x))_{i,j\ge0}.
+\]
+The shift \((r-1)k\) matters: without it the row polynomials belong to
+a different triangle. For strictly increasing lists \(I,J\) of \(k\)
+nonnegative integers, let \(\D(I,J)=\det H[I,J]\).
+By the \emph{corner} we mean the entry \(p_0=1\), present precisely when
+\(\min I=\min J=0\). Coefficientwise Hankel-total positivity means that
+every coefficient of every \(\D(I,J)\) is nonnegative.
+
+The ordinary Bell polynomials (\(r=1\)) and the Ward polynomials (\(r=2\))
+have this property; see~\cite[Sec.~1.3]{DS} and, for the Ward case,
+\cite[Thm.~1]{EPS} together with~\cite[Thm.~9.9]{PSZ}.
+Deb~\cite[Conj.~6.1.3(d)]{thesis} and Deb and Sokal~\cite[Conj.~1.4(d)]{DS}
+predict that no other order has it. In Appendix~C of the preprint
+\cite{DS}, they identify \(\D((1,2,3),(0,1,2))\) as a candidate witness.
+The witness is theirs. We prove its sign for all \(r\ge3\) and show that
+neither consecutive indices nor this particular shift are necessary.
+The row log-concavity and nonreal-rootedness results of Chen and
+Wang~\cite{CW} concern a different part of the conjecture.
+
+\begin{theorem}\label{thm:sign}
+For \(r\ge3\), the sign and degree of the lowest nonzero term of
+\(\D(I,J)\) are as follows. The two index lists need not coincide.
+\[
+\begin{array}{c|cc}
+  & \min I+\min J\ge1 & \min I=\min J=0\\ \hline
+  k=2 & +,\ \deg 3 & +,\ \deg 1\\
+  k=3 & -,\ \deg 5 & +,\ \deg 3
+\end{array}
+\]
+Together with the known positive cases, this proves Conjecture~1.4(d)
+of the preprint~\cite{DS}.
+\end{theorem}
+
+For instance, for \(r=3\) the authors' witness is
+\[
+ 2x^5\bigl(-8+9555x+469350x^2+7654500x^3+39690000x^4\bigr).
+\]
+It is negative at \(x=10^{-4}\) and positive at \(x=10^{-3}\).
+The distinction between a negative coefficient and a negative value at
+every positive \(x\) is therefore already visible in the smallest example.
+Its \(x^5\) coefficient can be checked by hand: the two-block counts in
+rows one through five are \(0,10,35,91,210\); their second differences
+are \(15,31,63\), and \(15\cdot63-31^2=-16\).
+
+\section{Extracting the first coefficient}
+
+Throughout the proofs \(r\ge3\). For \(n\ge1\) write
+\[
+ p_n(x)=x+a_nx^2+O(x^3),\qquad
+ c=2r-2,\qquad B_N(j)=\sum_{\ell=0}^{j}\binom{N}{\ell},
+\]
+where an empty sum is zero. With \(N=n+c\), a two-block partition is
+specified by a subset of size between \(r\) and \(N-r\), counted twice.
+Since \(N\ge 2r-1\), the two excluded tails are disjoint, including
+the borderline case \(n=1\), for which \(a_1=0\). Hence
+\[
+ a_n=2^{n+c-1}-B_{n+c}(r-1).
+\]
+Let \(\Delta a_n=a_{n+1}-a_n\), put \(q=r-3\), and set \(h_n=\Delta^2 a_n\).
+Pascal's identity gives \(B_{N+1}(j)-B_N(j)=B_N(j-1)\), so
+\begin{equation}\label{eq:h}
+ h_n=2^{n+c-1}-B_{n+c}(q),\qquad n\ge1.
+\end{equation}
+
+\begin{lemma}\label{lem:lc}
+The sequence \(h_n\), \(n\ge1\), is positive and strictly log-concave.
+\end{lemma}
+\begin{proof}
+Set \(N=n+c\). Since \(N\ge 2q+5\), the lower and upper binomial
+tails of length \(q+1\) leave a nonempty middle, so \(h_n>0\).
+Pascal's identity in~\eqref{eq:h} gives \(h_{n+1}=2h_n+\binom Nq\).
+Substitute twice in the adjacent determinant to obtain the integer
+certificate
+\begin{equation}\label{eq:certificate}
+ h_{n+1}^2-h_nh_{n+2}
+ =\binom Nq^{\!2}
+   +h_n\left[\binom Nq-\binom N{q-1}\right]>0 .
+\end{equation}
+Here \(\binom N{-1}=0\); for \(q\ge1\) the ratio of the smaller
+binomial coefficient to the larger is \(q/(N-q+1)<1\).
+\end{proof}
+
+For \(I=(i_0,\ldots,i_{k-1})\) let \(U_a=[i_a,i_{a+1})\cap\mathbb Z\)
+for \(0\le a<k-1\); define \(V_b\) from \(J=(j_0,\ldots,j_{k-1})\)
+in the same way. When \(i_0+j_0\ge1\), define the \((k-1)\)-square matrix
+\begin{equation}\label{eq:G}
+ G_{ab}=\sum_{u\in U_a}\sum_{v\in V_b}h_{u+v}.
+\end{equation}
+
+\begin{lemma}\label{lem:reduction}
+For \(k\ge2\) and \(i_0+j_0\ge1\),
+\[
+ \D(I,J)=x^{2k-1}\bigl(\det G+O(x)\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Let \(L\) be the unit lower bidiagonal matrix with subdiagonal \(-1\).
+Multiplying by \(L\) on the left and \(L\trans\) on the right takes
+adjacent row and column differences and preserves the determinant.
+The new upper left entry is \(x+O(x^2)\). Every other entry is
+\(O(x^2)\), since its coefficient of \(x\) cancels.
+The lower right block is \(x^2G+O(x^3)\): the mixed difference of
+\(a_{i+j}\) telescopes to the double sum in~\eqref{eq:G}.
+Extract \(x\) from the first row and \(x^2\) from each remaining row.
+At \(x=0\) the first row of the resulting matrix is \((1,0,\ldots,0)\)
+and its complementary block is \(G\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sign}]
+Away from the corner, for \(k=2\) the scalar \(G_{00}\) is strictly
+positive. For \(k=3\), expand \(\det G\) by multilinearity. It is the
+sum over \(u_a\in U_a,\ v_b\in V_b\), \(a,b=0,1\), of
+\[
+ h_{u_0+v_0}h_{u_1+v_1}-h_{u_0+v_1}h_{u_1+v_0}.
+\]
+Each summand is negative. Indeed \(u_1>u_0,\ v_1>v_0\); for each fixed
+\(d>0\) the ratio \(h_{t+d}/h_t\) strictly decreases with \(t\), being
+a product of \(d\) strictly decreasing adjacent ratios by
+Lemma~\ref{lem:lc}. Apply this with \(d=v_1-v_0\) and then use
+Lemma~\ref{lem:reduction}.
+
+At the corner an order-two determinant is \(x+O(x^2)\).
+For order three, expand along the first row. The corner multiplies an
+order-two minor away from the corner, with positive initial term of
+degree three. Each of the other two terms is \(O(x^4)\), being an
+\(O(x)\) entry times a corner-free order-two minor.
+\end{proof}
+
+In particular, for consecutive triples starting at total shift \(m\ge1\)
+the coefficient of \(x^5\) is \(h_mh_{m+2}-h_{m+1}^2\).
+For \(r=3\), \eqref{eq:h} reads \(h_m=2^{m+3}-1\), so this coefficient
+is simply \(-2^{m+3}\).
+
+\section{Order matching the block-size parameter}
+
+The same reduction gives an exact coefficient at order \(k=r\).
+For \(r\) distinct increasing nodes \(I\), write
+\[
+ \V_r(I)=
+ \det\left[\,\binom{i}{0},\binom{i}{1},\ldots,\binom{i}{r-2},2^i
+       \,\right]_{i\in I}.
+\]
+
+\begin{theorem}\label{thm:inertia}
+Fix \(r\ge3\). For \(|I|=|J|=r\) and \(\min I+\min J\ge1\),
+\begin{equation}\label{eq:alternant}
+ \D(I,J)=(-1)^{\binom{r-1}{2}}\,2^{2r-3}\V_r(I)\V_r(J)\,
+                   x^{2r-1}+O(x^{2r}).
+\end{equation}
+Both factors \(\V_r\) are positive. For consecutive nodes starting at
+total shift \(m\), the signed coefficient is
+\((-1)^{\binom{r-1}{2}}2^{m+2r-3}\).
+If \(J=I\) and \(\min I\ge1\), then for all sufficiently small \(x>0\)
+the matrix \(H[I,I]\) is nonsingular and has exactly
+\(\lfloor(r-1)/2\rfloor\) negative eigenvalues.
+The smallness threshold may depend on \(r\) and \(I\).
+\end{theorem}
+
+\begin{proof}
+Put \(d=r-2=q+1\) and let
+\[
+ f(u)=\left(\binom{u}{0},\ldots,\binom{u}{q},2^u\right),\quad
+ T_{\alpha\beta}=-B_c(q-\alpha-\beta)\quad (0\le\alpha,\beta\le q),
+ \quad M=\diag(T,2^{c-1}).
+\]
+Vandermonde convolution, or multiplication of the three polynomials
+\((1+z)^c(1+z)^u(1+z)^v\) through degree \(q\), gives
+\(h_{u+v}=f(u)M f(v)\trans\) whenever \(u+v\ge1\).
+Let \(A_I\) have rows \(\sum_{u\in U_a} f(u)\). Then
+\[
+ G=A_I M A_J\trans,\qquad \det A_I=\V_r(I).
+\]
+For the determinant identity, difference the adjacent rows defining
+\(\V_r(I)\) and expand along its constant first column.
+The remaining entries are exactly those of \(A_I\), by
+\(\Delta\binom{u}{k+1}=\binom{u}{k}\) and \(\Delta 2^u=2^u\).
+
+To see positivity, interpolate \(2^t\) by a polynomial \(P(t)\) of
+degree at most \(r-1\) on \(I\). Repeated Rolle's theorem applied to
+\(2^t-P(t)\) shows that the leading coefficient of \(P\) in degree
+\(r-1\) is \(2^\xi(\log 2)^{r-1}/(r-1)!>0\) for some \(\xi\)
+between the extreme nodes. In \(\V_r(I)\) the last column can be
+replaced by \(P\); the result is an ordinary positive Vandermonde
+determinant times the product of the leading coefficients of its column
+polynomials. On consecutive nodes \(a,\ldots,a+r-1\) the determinant
+is \(2^a\): replace the evaluation rows by forward differences of orders
+\(0,\ldots,r-1\) at \(a\). The row operation has determinant one, the
+binomial columns have unit diagonal and vanish below it, and the last
+entry is \(\Delta^{r-1}2^a=2^a\).
+
+The symmetric \(d\)-square matrix \(T\) has entries \(-1\) on its
+antidiagonal and zeros beyond it. Thus \(\det T=(-1)^{d(d+1)/2}\).
+Together with Lemma~\ref{lem:reduction} this proves~\eqref{eq:alternant}.
+For inertia, continuously multiply all entries strictly before the
+antidiagonal by a factor decreasing from one to zero. The determinant
+never changes, so the inertia equals that of the negative reversal
+matrix. Each reflected pair contributes one negative and one positive
+eigenvalue; a middle index, if present, contributes one negative.
+Consequently \(M\), and hence \(G=A_I M A_I\trans\), has
+\(\lceil d/2\rceil=\lfloor(r-1)/2\rfloor\) negative eigenvalues.
+
+Finally put \(E_x=\diag(x^{-1/2},x^{-1},\ldots,x^{-1})\).
+For \(J=I\), the entrywise estimates in Lemma~\ref{lem:reduction} give
+\[
+ E_x L H[I,I] L\trans E_x \ \longrightarrow\ \diag(1,G)
+ \qquad (x\downarrow0).
+\]
+The limit is nonsingular. By continuity of eigenvalues and invariance
+of inertia under real invertible congruence, the same negative count
+holds for \(H[I,I]\) at all sufficiently small positive \(x\).
+\end{proof}
+
+\begin{corollary}\label{cor:moment}
+For each \(r\ge3\) and all sufficiently small \(x>0\), the sequence
+\((s_{r,n}(x))_{n\ge0}\) is not a Hamburger moment sequence, and in
+particular not a Stieltjes moment sequence.
+\end{corollary}
+\begin{proof}
+Fix \(I=(1,2,3)\). By Theorem~\ref{thm:sign}, \(\det H[I,I]<0\)
+for small positive \(x\). If \(p_n(x)=\int t^n\,d\mu(t)\) for a
+nonnegative measure on \(\mathbb R\), this principal matrix would be
+the positive semidefinite Gram matrix of \(t,t^2,t^3\).
+\end{proof}
+
+\paragraph{Scope and verification.}
+The signs determined here are those of the \emph{lowest} coefficients;
+they do not prescribe the remaining coefficients or the inertia at
+\(x=1\). No assertion about the cycle triangle is needed.
+The script \texttt{verify.py} checks finite cases by counting the block
+of a distinguished label. Independently, \texttt{StirlingWitness.lean}
+formally verifies all of Theorem~\ref{thm:sign} for every \(r\ge3\)
+and all strictly increasing index lists \(I,J\) (both corner-free and
+corner cases, including exact vanishing of lower degrees, strict signs,
+and the \(r=3\) consecutive formula \(-2^{m+3}\)), starting from the
+lifted subset recurrence. Theorem~\ref{thm:inertia} and
+Corollary~\ref{cor:moment} remain paper-and-pencil and are checked
+numerically in finite cases by \texttt{verify.py}.
+
+\paragraph{Preparation.}
+Prepared by Luke6B with AI assistance. This research note (v0.1) has not
+been independently peer reviewed or submitted.
+
+\begingroup
+\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{thesis} B. Deb, \emph{Enumerative combinatorics, continued fractions
+and total positivity}, Ph.D. thesis, University College London, 2023,
+Chap.~6, p.~254.
+\href{https://discovery.ucl.ac.uk/id/eprint/10179955/}{UCL Discovery}.
+
+\bibitem{DS} B. Deb and A. D. Sokal, Higher-order Stirling cycle and subset
+triangles: Total positivity, continued fractions, and real-rootedness,
+\emph{SIAM J. Discrete Math.} \textbf{40} (2026), 1994--2042.
+\href{https://doi.org/10.1137/25M1782297}{doi:10.1137/25M1782297}.
+Numbering in this note refers to
+\href{https://arxiv.org/abs/2507.18959v1}{arXiv:2507.18959v1} (2025).
+
+\bibitem{EPS} A. Elvey Price and A. D. Sokal, Phylogenetic trees, augmented
+perfect matchings, and a Thron-type continued fraction (T-fraction) for the
+Ward polynomials, \emph{Electron. J. Combin.} \textbf{27} (2020), P4.6.
+\href{https://doi.org/10.37236/9571}{doi:10.37236/9571}.
+
+\bibitem{PSZ} M. P\'etr\'eolle, A. D. Sokal and B.-X. Zhu, Lattice paths
+and branched continued fractions: An infinite sequence of generalizations
+of the Stieltjes--Rogers and Thron--Rogers polynomials, with coefficientwise
+Hankel-total positivity, \emph{Mem. Amer. Math. Soc.} \textbf{291}
+(2023), no.~1450.
+\href{https://doi.org/10.1090/memo/1450}{doi:10.1090/memo/1450}.
+
+\bibitem{CW} W. Y. C. Chen and E. L. Wang, The higher-order Stirling
+triangles, \href{https://arxiv.org/abs/2610.09362v1}{arXiv:2610.09362v1}
+(2026).
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,20 @@
+{
+  "title": "Negative Hankel minors of higher-order Stirling subset polynomials",
+  "description": "AI-assisted research note (v0.1, not peer reviewed) proving the negative direction r >= 3 of Deb and Sokal's Conjecture 1.4(d) on coefficientwise Hankel-total positivity of higher-order Stirling subset polynomials, accompanied by a zero-sorry Lean 4 / Mathlib4 formalization of Theorem 1 and exact integer-polynomial verification checks. Code and Lean proofs are licensed under MIT; manuscript and documentation are licensed under CC BY 4.0.",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Luke6B"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "higher-order Stirling numbers",
+    "Hankel total positivity",
+    "set partitions",
+    "Deb-Sokal conjecture",
+    "Lean 4",
+    "formal verification"
+  ],
+  "access_right": "open"
+}

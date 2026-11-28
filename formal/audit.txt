@@ -1,0 +1,12 @@
+2026-11-28: Lean source elaborated using locally cached mathlib dependencies (v4.36.0).
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+mathlib v4.36.0: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+StirlingWitness.lean SHA256: 5301f9b5434304dcf18fb20a951084b518995b938e5f05ddad6152e0f0c72fa2
+Command: lean formal/StirlingWitness.lean
+Exit code: 0
+'StirlingWitness.negative_fifth_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StirlingWitness.theorem_1_order2_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StirlingWitness.theorem_1_order2_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StirlingWitness.theorem_1_order3_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StirlingWitness.theorem_1_order3_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'StirlingWitness.order3_consecutive_r3' depends on axioms: [propext, Classical.choice, Quot.sound]

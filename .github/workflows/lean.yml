@@ -1,0 +1,62 @@
+name: Verify Lean 4 formalization
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib cache
+        working-directory: formal
+        run: lake exe cache get
+      - name: Build Lean 4 formalization
+        working-directory: formal
+        run: lake build
+      - name: Audit axioms and check for sorry
+        working-directory: formal
+        run: |
+          python3 - <<'EOF'
+          import re, subprocess, sys
+          from pathlib import Path
+
+          src = Path("StirlingWitness.lean").read_text(encoding="utf-8")
+          if re.search(r"\b(sorry|axiom)\b", src):
+              sys.exit("Found forbidden keyword in StirlingWitness.lean")
+
+          theorems = [
+              "StirlingWitness.negative_fifth_coefficient",
+              "StirlingWitness.theorem_1_order2_away",
+              "StirlingWitness.theorem_1_order2_corner",
+              "StirlingWitness.theorem_1_order3_away",
+              "StirlingWitness.theorem_1_order3_corner",
+              "StirlingWitness.order3_consecutive_r3",
+          ]
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          probe = "import StirlingWitness\n" + "\n".join(f"#print axioms {t}" for t in theorems) + "\n"
+          proc = subprocess.run(["lake", "env", "lean", "--stdin"], input=probe, text=True, capture_output=True)
+          print(proc.stdout)
+          if proc.stderr:
+              print(proc.stderr, file=sys.stderr)
+          if proc.returncode != 0:
+              sys.exit(proc.returncode)
+          lines = [ln.strip() for ln in proc.stdout.splitlines() if ln.strip()]
+          if len(lines) != len(theorems):
+              sys.exit(f"Expected {len(theorems)} axiom lines, got {len(lines)}")
+          for t, ln in zip(theorems, lines):
+              m = re.fullmatch(r"'([^']+)' depends on axioms: \[([^\]]*)\]", ln)
+              if not m or m.group(1) != t:
+                  sys.exit(f"Unexpected output line for {t}: {ln}")
+              used = {a.strip() for a in m.group(2).split(",") if a.strip()}
+              extra = used - allowed
+              if extra:
+                  sys.exit(f"{t} uses non-standard axioms: {extra}")
+          print(f"Axiom audit passed for all {len(theorems)} theorems.")
+          EOF

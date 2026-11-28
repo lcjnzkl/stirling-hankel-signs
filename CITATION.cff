@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use this software or research note, please cite it as below."
+type: software
+title: "Negative Hankel minors of higher-order Stirling subset polynomials"
+version: "0.1.0"
+date-released: "2026-11-28"
+license: MIT
+repository-code: "https://github.com/lcjnzkl/stirling-hankel-signs"
+authors:
+  - family-names: "Luke6B"
+keywords:
+  - higher-order Stirling numbers
+  - Hankel total positivity
+  - set partitions
+  - Deb-Sokal conjecture
+  - Lean 4
+  - formal verification
