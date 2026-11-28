@@ -2,6 +2,8 @@
 
 **Negative Hankel minors of higher-order Stirling subset polynomials** · Luke6B · 研究预印本 v0.1 · 2026-11-28 · 未经同行评审
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24633767.svg)](https://doi.org/10.5281/zenodo.24633767)
+
 [英文论文 PDF](paper.pdf) · [LaTeX 源稿](paper.tex) · [中文查新记录](DEEP_RESEARCH_prior-art.md) · [Lean 4 证明](formal/StirlingWitness.lean) · [精确计算脚本](verify.py) · [本次完整输出](verification.json)
 
 **问题。** Deb 和 Sokal 用集合分拆的计数构造了一族多项式。计数当然都是非负整数；但把多项式排成矩阵再取行列式，要做减法，系数就未必非负。哪些阶数能保证**每个子式的每个系数**仍然非负？
@@ -58,7 +60,7 @@ GitHub Actions 同时运行精确 Python 校验/PDF 构建（[`.github/workflows
 
 ## 发布与许可说明
 
-**状态：研究草稿，未公开投递、未经独立同行评审。** 选题、推导、正文与校验代码由 **Luke6B** 在 AI 辅助下完成。有限检索没有发现同一证明，不等于保证优先权。投稿前须先核对 *SIAM J. Discrete Math.* 期刊定稿与补充材料，并由独立人类学者复核证明。
+**状态：研究草稿，未公开投递、未经独立同行评审。** 选题、推导、正文与校验代码由 **Luke6B** 在 AI 辅助下完成。有限检索没有发现同一证明，不等于保证优先权。投稿前须先核对 *SIAM J. Discrete Math.* 期刊定稿与补充材料，并由独立人类学者复核证明。归档 DOI：[10.5281/zenodo.24633767](https://doi.org/10.5281/zenodo.24633767)。
 
 本仓库采用双许可协议：
 - **代码、Lean 形式化证明与自动化脚本**（`verify.py`、`formal/StirlingWitness.lean`、`formal/lakefile.toml`、`formal/lake-manifest.json`、`formal/lean-toolchain`、`.github/`）：基于 [MIT License](LICENSE) 开源；

@@ -4,6 +4,7 @@ type: software
 title: "Negative Hankel minors of higher-order Stirling subset polynomials"
 version: "0.1.0"
 date-released: "2026-11-28"
+doi: "10.5281/zenodo.24633767"
 license: MIT
 repository-code: "https://github.com/lcjnzkl/stirling-hankel-signs"
 authors:
